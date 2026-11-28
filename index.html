@@ -267,14 +267,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .pay__sum li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
 .pay__sum ul{list-style:none;margin:0;padding:0}
 .pay__tot{display:flex;justify-content:space-between;padding-top:14px;font:600 28px/1.2 var(--f-display)}
-.qr{position:relative;display:grid;place-items:center;width:min(320px,100%);aspect-ratio:1/1;margin:0 auto;border:2px dashed rgba(92,61,46,.4);border-radius:12px;background:var(--ivory);overflow:hidden;cursor:pointer;text-align:center;padding:18px;transition:border-color .2s,background-color .2s}
-@media (hover:hover) and (pointer:fine){.qr:hover{border-color:var(--accent);background:#fff}}
-.qr:focus-within{border-color:var(--accent)}
-.qr input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.qr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-.qr svg{width:44px;height:44px;stroke:var(--brown);fill:none;stroke-width:1.5;margin:0 auto 10px}
-.qr b{display:block;font:500 13px/1.4 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
-.steps3{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;color:var(--ink-soft)}
+.pay{scroll-margin-top:calc(var(--hdr-total) + 12px);margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,4vw,52px);border-top:1px solid var(--line)}
+.pay:empty{display:none}
+.pay__sum{margin:24px auto}
+.qr{width:min(340px,100%);margin:0 auto;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 22px 40px -28px rgba(70,40,35,.5)}
+.qr img{display:block;width:100%;height:auto}
+.qr figcaption{padding:12px 16px 16px;border-top:1px solid var(--line);font:500 13px/1.5 var(--f-body);color:var(--ink-soft);background:var(--ivory)}
+.pay__tip{max-width:34em;margin:20px auto 0;font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.steps3{list-style:none;counter-reset:s;padding:0;margin:28px auto 0;max-width:34em;display:grid;gap:10px;color:var(--ink-soft);text-align:left}
+.steps3 li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.steps3 li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brown);color:#fff;font:600 13px/1 var(--f-body)}
 .pay .btn{margin-top:30px}
 .thanks{animation:rise 520ms var(--ease-out) both;background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:clamp(28px,4vw,48px);margin-top:30px}
 .thanks .btn{margin-top:22px}
@@ -611,17 +613,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <h2 class="h2" style="margin-top:14px">Your Cart</h2>
     <div id="cart-memo"></div>
     <div id="cart-page"></div>
+    <div class="pay" id="pay"></div>
   </div>
 </section>
 
 <!-- hidden page: reached only from the reminder on the Cart page (#cart/recent) -->
 <section class="page" data-page="memory" hidden>
   <div class="wrap cartpage" id="memory-page"></div>
-</section>
-
-<!-- ================= PAYMENT ================= -->
-<section class="page" data-page="payment" hidden>
-  <div class="wrap cartpage"><div class="pay" id="pay"></div></div>
 </section>
 
 </main>
@@ -782,7 +780,7 @@ const GALLERY = [
   ['16-blossom-bench-tote', 1504, 1226, 'Tan jute tote embroidered with pink roses hanging from a branch over a white outline bench and a grass border'],
   ['17-moonlit-tree-tote', 1504, 1145, 'Black jute tote embroidered with a pink blossom tree in front of a pale moon, a brown dog and two girls sitting among flowers']
 ].map(([f, w, h, alt]) => ({ src: `${f}.jpg`, w, h, alt }));
-const QR_SRC = ''; // set to the payment QR image path once you have it
+const QR_SRC = 'payment-qr.png'; // the shop's UPI payment QR (shown in the payment section of the Cart page)
 
 /* ---- FEATURED PIECE (the section right under the Home hero) ----
    To change it, edit only this block: swap `image` for another file in  (any size; it is cropped to fit),
@@ -948,12 +946,12 @@ function renderCart() {
       <a class="btn btn--brown" href="#payment" data-close>Proceed to Payment</a>
       <a class="btn btn--line" href="#cart" data-close>View Cart</a>`;
   }
-  if (current === 'cart') renderCartPage();
-  if (current === 'payment') renderPay();
+  if (current === 'cart' || current === 'payment') renderCartPage();
 }
 function renderCartPage() {
-  renderMemo();
+  renderMemo(); renderPay();
   const host = $('#cart-page');
+  if (thanks) { host.innerHTML = ''; return; }
   if (!cart.length) { host.innerHTML = '<div class="empty"><p>Your cart is empty.</p><a class="btn btn--brown" href="#store">Browse the Store</a></div>'; return; }
   host.innerHTML = `<div class="cart-layout"><ul class="lines">${cart.map(lineHTML).join('')}</ul>
     <aside class="sum"><h3>Order summary</h3><dl><dt>Items</dt><dd>${cartCount()}</dd><dt class="total">Total</dt><dd class="total">${inr(cartTotal())}</dd></dl>
@@ -967,8 +965,8 @@ function onLineClick(e) {
   if (a === 'inc') setQty(id, l.qty + 1); else if (a === 'dec') setQty(id, l.qty - 1); else if (a === 'rm') setQty(id, 0);
 }
 
-/* ---------- payment ---------- */
-let qrSrc = QR_SRC, thanks = null;
+/* ---------- payment: a section at the bottom of the Cart page; every "Proceed to Payment" button (#payment) scrolls to it ---------- */
+let thanks = null;
 function renderPay() {
   const host = $('#pay');
   if (thanks) {
@@ -978,24 +976,16 @@ function renderPay() {
       <p style="margin-top:28px"><a href="#store" style="text-underline-offset:4px">Continue shopping</a></p>`;
     return;
   }
-  if (!cart.length) {
-    host.innerHTML = '<span class="eyebrow">Checkout</span><h2 class="h2" style="margin-top:14px">Nothing to pay for yet</h2><div class="empty"><p>Add a piece to your cart first.</p><a class="btn btn--brown" href="#store">Browse the Store</a></div>';
-    return;
-  }
-  host.innerHTML = `<span class="eyebrow">Checkout</span><h2 class="h2" style="margin-top:14px">Complete your payment</h2>
-    <div class="pay__sum"><ul>${cart.map(l => `<li><span>${esc(byId[l.id].name)} × ${l.qty}</span><span>${inr(byId[l.id].price * l.qty)}</span></li>`).join('')}</ul>
-    <div class="pay__tot"><span>Total</span><span>${inr(cartTotal())}</span></div></div>
-    <label class="qr" for="qr-in">${qrSrc ? `<img src="${qrSrc}" alt="Payment QR code">` : ''}
-      <span ${qrSrc ? 'hidden' : ''}><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 28h5v5M42 28v5M28 42h5M38 38h4v4"/></svg><b>Upload Payment QR Code</b></span>
-      <input id="qr-in" type="file" accept="image/*" aria-label="Upload payment QR code"></label>
-    <ul class="steps3"><li>Scan the QR code to complete payment</li><li>Share confirmation after payment</li></ul>
+  if (!cart.length) { host.innerHTML = ''; return; }
+  host.innerHTML = `<span class="eyebrow">Payment</span><h2 class="h2" style="margin-top:14px">Pay for your order</h2>
+    <div class="pay__sum"><div class="pay__tot"><span>Amount to pay</span><span>${inr(cartTotal())}</span></div></div>
+    <figure class="qr"><img src="${QR_SRC}" alt="UPI payment QR code. Scan it with any UPI app to pay" width="876" height="978"><figcaption>Scan with any UPI app: Google Pay, PhonePe, Paytm, BHIM and more</figcaption></figure>
+    <ol class="steps3"><li>Scan the QR code and pay <b>${inr(cartTotal())}</b></li><li>Tap &ldquo;I Have Completed Payment&rdquo; below</li><li>Share your payment screenshot with us so we can start stitching</li></ol>
+    <p class="pay__tip">Shopping on your phone? Save this QR code to your gallery and use &ldquo;Scan from gallery&rdquo; in your UPI app, or open this page on a laptop to scan from your phone.</p>
     <button class="btn btn--brown" id="paid" type="button">I Have Completed Payment</button>`;
 }
 function onPayEvent(e) {
-  if (e.type === 'change' && e.target.id === 'qr-in') {
-    const f = e.target.files && e.target.files[0]; if (!f) return;
-    qrSrc = URL.createObjectURL(f); renderPay();
-  } else if (e.type === 'click' && e.target.closest('#paid')) {
+  if (e.type === 'click' && e.target.closest('#paid')) {
     thanks = { total: cartTotal() }; memOrder(cart, cartTotal()); cart = []; saveCart(); window.scrollTo(0, 0);
   }
 }
@@ -1349,17 +1339,18 @@ function initHeroLoop(vid, src) {
   vid.muted = true; vid.preload = 'auto'; vid.src = src; vid.load();
   return () => { dead = true; off(); document.removeEventListener('visibilitychange', onVis); vid.pause(); vid.removeAttribute('src'); vid.load(); vid.classList.remove('on'); };
 }
-const init = { home: initHome, store: () => { initStore(); teardown.store = initHeroLoop($('#store-video'), 'store-hero-v3.mp4'); }, gallery: () => { initGallery(); const g = teardown.gallery, h = initHeroLoop($('#gallery-video'), 'gallery-hero-v2.mp4'); teardown.gallery = () => { g && g(); h(); }; }, cart: () => renderCartPage(), payment: () => renderPay() };
+const init = { home: initHome, store: () => { initStore(); teardown.store = initHeroLoop($('#store-video'), 'store-hero-v3.mp4'); }, gallery: () => { initGallery(); const g = teardown.gallery, h = initHeroLoop($('#gallery-video'), 'gallery-hero-v2.mp4'); teardown.gallery = () => { g && g(); h(); }; }, cart: () => renderCartPage(), payment: () => { renderCartPage(); requestAnimationFrame(() => { const p = $('#pay'); if (cart.length && p) p.scrollIntoView({ block: 'start' }); }); } };
 function route() {
   let r = location.hash.slice(1), pg = r;
   const cm = /^store\/([\w-]+)$/.exec(r);
   if (cm && CATEGORIES[cm[1]]) pg = 'category';
   else if (cm) { location.replace('#store'); return; } // retired category (e.g. an old bookmark): back to the Store
   else if (r === 'cart/recent') pg = 'memory';
+  else if (r === 'payment') pg = 'cart';
   else if (!ROUTES.includes(r)) { if (current) return; r = pg = 'home'; }
   if (r === current) return;
   if (current && teardown[current]) { teardown[current](); delete teardown[current]; }
-  if (current === 'payment') thanks = null;
+  if (current === 'payment' || current === 'cart') thanks = null;
   current = r;
   $$('.page').forEach(p => { p.hidden = p.dataset.page !== pg; });
   $$('[data-nav]').forEach(a => { a.dataset.nav === (pg === 'category' ? 'store' : r) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
@@ -1396,7 +1387,7 @@ $('#memory-page').addEventListener('click', e => {
   else if (b.dataset.act === 'clear') memClear();
 });
 memSyncInit();
-$('#pay').addEventListener('click', onPayEvent); $('#pay').addEventListener('change', onPayEvent);
+$('#pay').addEventListener('click', onPayEvent);
 $('.skip').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
 $('#qv-x').addEventListener('click', closeQV);
 qv.addEventListener('click', e => { if (e.target === qv) closeQV(); });
