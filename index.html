@@ -701,11 +701,11 @@ const store = {
    Each tile's picture is its `img` path: to swap a thumbnail, replace that file (or point `img` at a new one).
    `alt` is the picture's description. Photos are shown 3:4 (portrait), uncropped when they are 3:4. */
 const PRODUCTS = [
-  { id: 'white-tote', name: 'Tote Bag', price: 1499, img: 'p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
-  { id: 'sling-bag', name: 'Sling Bag', price: 1899, img: 'p-sling.jpg', alt: 'Round cream sling bag with a gold chain, embroidered with a girl in a sun hat among pink and blue flowers' },
+  { id: 'white-tote', name: 'Tote Bag', price: 5000, img: 'p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
+  { id: 'sling-bag', name: 'Sling Bag', price: 2000, img: 'p-sling.jpg', alt: 'Round cream sling bag with a gold chain, embroidered with a girl in a sun hat among pink and blue flowers' },
   { id: 'apparels', name: 'Apparels', price: 2499, img: 'p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
-  { id: 'pouch', name: 'Pouch', price: 499, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
-  { id: 'potli', name: 'Potli', price: 799, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
+  { id: 'pouch', name: 'Pouch', price: 600, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
+  { id: 'potli', name: 'Potli', price: 400, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
   { id: 'desi', name: 'Desi', price: 2299, img: 'p-desi.jpg', alt: 'Cream jute bag with a small embroidered bunch of orange flowers, beside a white vase' },
   { id: 'cushions', name: 'Cushions', price: 1299, img: 'p-cushions.jpg', alt: 'Hand-embroidered cushions, a rust-orange silk one with a rabbit and teapot and a grey linen one with blossoms, on a sofa' }
 ];
@@ -718,28 +718,28 @@ const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const PLACEHOLDERS = 4;
 const CATEGORIES = {
   'white-tote': { blurb: 'Every tote bag in one place: white, beige and black jute, stitched by hand with flower meadows, blossoms and garden scenes.', designs: [
-    { name: 'White Tote Bag', price: 1499, img: 'p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
-    { name: 'Beige Tote Bag', price: 1499, img: 'p-beige-tote.jpg', alt: 'Beige jute tote bag hand-embroidered with yellow and green flowers, bees and a dragonfly, beside a vase of flowers' },
-    { name: 'Black Tote Bag', price: 1599, img: 'p-black-tote.jpg', alt: 'Black jute tote bag embroidered with a pink blossoming tree over a white park bench' },
-    { name: 'Blossom Bench Tote, Natural Jute', price: 1499, img: 'p-white-tote-2.jpg', alt: 'Natural jute tote with tan handles, embroidered with pink blossoms hanging from a branch over a white outline bench and tulips' },
-    { name: 'Blossom Bench Tote, Black', price: 1599, img: 'p-white-tote-3.jpg', alt: 'Black jute tote embroidered with a blossoming tree, a white outline bench and a border of pink tulips' },
-    { name: 'Cottage Pond Tote, Cream Jute', price: 1499, img: 'p-white-tote-4.jpg', alt: 'Cream jute tote embroidered with pink blossom trees, a red cottage, a stone path, a blue pond and sheep' }
+    { name: 'White Tote Bag', price: 5000, img: 'p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
+    { name: 'Beige Tote Bag', price: 5000, img: 'p-beige-tote.jpg', alt: 'Beige jute tote bag hand-embroidered with yellow and green flowers, bees and a dragonfly, beside a vase of flowers' },
+    { name: 'Black Tote Bag', price: 5000, img: 'p-black-tote.jpg', alt: 'Black jute tote bag embroidered with a pink blossoming tree over a white park bench' },
+    { name: 'Blossom Bench Tote, Natural Jute', price: 5000, img: 'p-white-tote-2.jpg', alt: 'Natural jute tote with tan handles, embroidered with pink blossoms hanging from a branch over a white outline bench and tulips' },
+    { name: 'Blossom Bench Tote, Black', price: 5000, img: 'p-white-tote-3.jpg', alt: 'Black jute tote embroidered with a blossoming tree, a white outline bench and a border of pink tulips' },
+    { name: 'Cottage Pond Tote, Cream Jute', price: 5000, img: 'p-white-tote-4.jpg', alt: 'Cream jute tote embroidered with pink blossom trees, a red cottage, a stone path, a blue pond and sheep' }
   ] },
   'sling-bag': { blurb: 'Round jute sling bags with a gold chain, each hand-embroidered with a little girl and her garden.', designs: [
-    { name: 'Garden Helper Sling, Natural Jute', price: 1899, img: 'p-sling-1.jpg', alt: 'Round natural jute sling bag with a gold chain, embroidered with a girl in a yellow hat and dress watering potted flowers beside a white cat' },
-    { name: 'Bouquet Girl Sling, Tan Jute', price: 1899, img: 'p-sling-2.jpg', alt: 'Round tan jute sling bag with a yellow stitched ring, embroidered with a girl holding a pink and cream flower bouquet and a green bow' },
-    { name: 'Butterfly Meadow Sling, Cream Jute', price: 1899, img: 'p-sling-3.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a girl in a white lace dress with red butterfly wings, a red flower and a green grass ring' },
-    { name: 'Flower Gatherer Sling, Cream Jute', price: 1899, img: 'p-sling-4.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a blue-outlined girl in a long dress among pink and purple French knot flowers' },
-    { name: 'Two Friends Sling, Black Jute', price: 1999, img: 'p-sling-5.jpg', alt: 'Round black jute sling bag with a green lace border, embroidered with two girls seen from behind among yellow and pink tulips' },
-    { name: 'Polka Bonnet Sling, Cream Jute', price: 1899, img: 'p-sling-6.jpg', alt: 'Round cream jute sling bag with a green stitched ring, embroidered with a girl in a red polka-dot bonnet and a red bow beside three small flowers' }
+    { name: 'Garden Helper Sling, Natural Jute', price: 2000, img: 'p-sling-1.jpg', alt: 'Round natural jute sling bag with a gold chain, embroidered with a girl in a yellow hat and dress watering potted flowers beside a white cat' },
+    { name: 'Bouquet Girl Sling, Tan Jute', price: 2000, img: 'p-sling-2.jpg', alt: 'Round tan jute sling bag with a yellow stitched ring, embroidered with a girl holding a pink and cream flower bouquet and a green bow' },
+    { name: 'Butterfly Meadow Sling, Cream Jute', price: 2000, img: 'p-sling-3.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a girl in a white lace dress with red butterfly wings, a red flower and a green grass ring' },
+    { name: 'Flower Gatherer Sling, Cream Jute', price: 2000, img: 'p-sling-4.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a blue-outlined girl in a long dress among pink and purple French knot flowers' },
+    { name: 'Two Friends Sling, Black Jute', price: 2000, img: 'p-sling-5.jpg', alt: 'Round black jute sling bag with a green lace border, embroidered with two girls seen from behind among yellow and pink tulips' },
+    { name: 'Polka Bonnet Sling, Cream Jute', price: 2000, img: 'p-sling-6.jpg', alt: 'Round cream jute sling bag with a green stitched ring, embroidered with a girl in a red polka-dot bonnet and a red bow beside three small flowers' }
   ] },
   'pouch': { blurb: 'Small zip pouches in coloured jute, each with its own little hand-embroidered character.', designs: [
-    { name: 'Umbrella Friend Pouch, Blue Jute', price: 499, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
-    { name: 'Rainy Day Friends Pouch, Blue Jute', price: 499, img: 'p-pouch-2.jpg', alt: 'Blue jute zip pouch embroidered with two grey forest creatures sharing a yellow umbrella and a few yellow flowers' },
-    { name: 'Balloon Bunny Pouch, Red Jute', price: 499, img: 'p-pouch-3.jpg', alt: 'Red jute zip pouch embroidered with a white bunny in a green jumper holding a yellow balloon' },
-    { name: 'Doghouse Dreamer Pouch, Yellow Jute', price: 499, img: 'p-pouch-4.jpg', alt: 'Yellow jute zip pouch embroidered with a white dog and a small yellow bird resting on a red doghouse roof' },
-    { name: 'Blossom Branch Pouch, Blue Jute', price: 499, img: 'p-pouch-5.jpg', alt: 'Blue jute zip pouch embroidered with a grey forest creature and a tiny black cat on a branch of pink French knot blossoms' },
-    { name: 'Garden Buddies Pouch, Red Jute', price: 499, img: 'p-pouch-6.jpg', alt: 'Red jute zip pouch embroidered with a white dog and a white bunny sitting side by side on a green lace border' }
+    { name: 'Umbrella Friend Pouch, Blue Jute', price: 600, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
+    { name: 'Rainy Day Friends Pouch, Blue Jute', price: 600, img: 'p-pouch-2.jpg', alt: 'Blue jute zip pouch embroidered with two grey forest creatures sharing a yellow umbrella and a few yellow flowers' },
+    { name: 'Balloon Bunny Pouch, Red Jute', price: 600, img: 'p-pouch-3.jpg', alt: 'Red jute zip pouch embroidered with a white bunny in a green jumper holding a yellow balloon' },
+    { name: 'Doghouse Dreamer Pouch, Yellow Jute', price: 600, img: 'p-pouch-4.jpg', alt: 'Yellow jute zip pouch embroidered with a white dog and a small yellow bird resting on a red doghouse roof' },
+    { name: 'Blossom Branch Pouch, Blue Jute', price: 600, img: 'p-pouch-5.jpg', alt: 'Blue jute zip pouch embroidered with a grey forest creature and a tiny black cat on a branch of pink French knot blossoms' },
+    { name: 'Garden Buddies Pouch, Red Jute', price: 600, img: 'p-pouch-6.jpg', alt: 'Red jute zip pouch embroidered with a white dog and a white bunny sitting side by side on a green lace border' }
   ] },
   'desi': { blurb: 'Everyday jute bags with simple, graceful embroidered flowers.' },
   'cushions': { blurb: 'Embroidered cushion covers in silk and linen to brighten a sofa.', designs: [
@@ -753,10 +753,10 @@ const CATEGORIES = {
     { name: 'Apparel, Design 4', price: 2499, img: null }
   ] },
   'potli': { blurb: 'Drawstring potli bags, hand-embroidered and made for festive days and gifting.', designs: [
-    { name: 'Festive Stockings Potli, Cream Jute', price: 799, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
-    { name: 'Potli, Design 2', price: 799, img: null },
-    { name: 'Potli, Design 3', price: 799, img: null },
-    { name: 'Potli, Design 4', price: 799, img: null }
+    { name: 'Festive Stockings Potli, Cream Jute', price: 400, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
+    { name: 'Potli, Design 2', price: 300, img: null },
+    { name: 'Potli, Design 3', price: 300, img: null },
+    { name: 'Potli, Design 4', price: 300, img: null }
   ] }
 };
 Object.entries(CATEGORIES).forEach(([cid, c]) => {
