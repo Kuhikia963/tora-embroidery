@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Tora Embroidery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -434,7 +435,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hdr" id="hdr">
-  <a class="hdr__logo" href="#home" aria-label="Tora Embroidery, home"><img src="logo.png" alt="Tora Embroidery" width="1100" height="685"></a>
+  <a class="hdr__logo" href="#home" aria-label="Tora Embroidery, home"><img src="assets/img/logo.png" alt="Tora Embroidery" width="1100" height="685"></a>
   <nav class="nav" aria-label="Main">
     <a href="#home" data-nav="home">Home</a>
     <a href="#store" data-nav="store">Store</a>
@@ -457,7 +458,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
   <div class="film" id="film">
     <div class="film__stage" id="film-stage">
       <div class="film__media">
-        <img src="hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+        <img src="assets/img/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
         <video id="film-video" muted autoplay playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
       </div>
       <div class="film__veil"></div>
@@ -526,7 +527,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 <section class="page" data-page="store" hidden>
   <div class="pagehero pagehero--video" id="store-hero">
     <div class="pagehero__media">
-      <img src="store-hero-poster-v3.jpg" alt="" width="1280" height="720" fetchpriority="high">
+      <img src="assets/img/store-hero-poster-v3.jpg" alt="" width="1280" height="720" fetchpriority="high">
       <video id="store-video" muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     </div>
     <h1 class="sr">Designed to Stand Out</h1>
@@ -551,7 +552,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 <section class="page" data-page="gallery" hidden>
   <div class="pagehero pagehero--video pagehero--text" id="gallery-hero">
     <div class="pagehero__media">
-      <img src="gallery-hero-poster-v2.jpg" alt="" width="1280" height="720" fetchpriority="high">
+      <img src="assets/img/gallery-hero-poster-v2.jpg" alt="" width="1280" height="720" fetchpriority="high">
       <video id="gallery-video" muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div class="pagehero__veil" aria-hidden="true"></div>
       <div class="pagehero__copy">
@@ -567,12 +568,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 <!-- ================= WHY US ================= -->
 <section class="page" data-page="why-us" hidden>
   <div class="pagehero">
-    <img src="banner-why.jpg" alt="" width="2400" height="1000">
+    <img src="assets/img/banner-why.jpg" alt="" width="2400" height="1000">
     <div><h1>Crafted with Care, Designed for Grace</h1><p>The thinking behind every stitch.</p></div>
   </div>
   <section class="sec">
     <div class="wrap split">
-      <img class="rv" src="why-cow-hoop.jpg" alt="A hand-embroidered cow resting in a green meadow under stitched clouds, worked in a hoop with a lace trim" width="532" height="717" loading="lazy">
+      <img class="rv" src="assets/img/why-cow-hoop.jpg" alt="A hand-embroidered cow resting in a green meadow under stitched clouds, worked in a hoop with a lace trim" width="532" height="717" loading="lazy">
       <div class="rv" style="--d:100ms">
         <span class="eyebrow">Our story</span>
         <h2 class="h2">One idea: a stitched piece should feel personal.</h2>
@@ -627,7 +628,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 <footer class="foot on-dark">
   <div class="wrap">
     <div class="foot__top">
-      <a href="#home" aria-label="Tora Embroidery, home"><img src="logo.png" alt="Tora Embroidery" width="1100" height="685" loading="lazy"></a>
+      <a href="#home" aria-label="Tora Embroidery, home"><img src="assets/img/logo.png" alt="Tora Embroidery" width="1100" height="685" loading="lazy"></a>
       <nav aria-label="Footer">
         <a href="#home">Home</a><a href="#store">Store</a><a href="#gallery">Gallery</a><a href="#why-us">Why Us</a><a href="#cart">Cart</a>
         <a href="https://form.jotform.com/261545563093056" target="_blank" rel="noopener">Book a consultation</a>
@@ -701,13 +702,13 @@ const store = {
    Each tile's picture is its `img` path: to swap a thumbnail, replace that file (or point `img` at a new one).
    `alt` is the picture's description. Photos are shown 3:4 (portrait), uncropped when they are 3:4. */
 const PRODUCTS = [
-  { id: 'white-tote', name: 'Tote Bag', price: 5000, img: 'p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
-  { id: 'sling-bag', name: 'Sling Bag', price: 2000, img: 'p-sling.jpg', alt: 'Round cream sling bag with a gold chain, embroidered with a girl in a sun hat among pink and blue flowers' },
-  { id: 'apparels', name: 'Apparels', price: 2499, img: 'p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
-  { id: 'pouch', name: 'Pouch', price: 600, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
-  { id: 'potli', name: 'Potli', price: 400, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
-  { id: 'desi', name: 'Desi', price: null, img: 'p-desi.jpg', alt: 'Cream jute bag with a small embroidered bunch of orange flowers, beside a white vase' },
-  { id: 'cushions', name: 'Cushions', price: null, img: 'p-cushions.jpg', alt: 'Hand-embroidered cushions, a rust-orange silk one with a rabbit and teapot and a grey linen one with blossoms, on a sofa' }
+  { id: 'white-tote', name: 'Tote Bag', price: 5000, img: 'assets/img/p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
+  { id: 'sling-bag', name: 'Sling Bag', price: 2000, img: 'assets/img/p-sling.jpg', alt: 'Round cream sling bag with a gold chain, embroidered with a girl in a sun hat among pink and blue flowers' },
+  { id: 'apparels', name: 'Apparels', price: 2499, img: 'assets/img/p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
+  { id: 'pouch', name: 'Pouch', price: 600, img: 'assets/img/p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
+  { id: 'potli', name: 'Potli', price: 400, img: 'assets/img/p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
+  { id: 'desi', name: 'Desi', price: null, img: 'assets/img/p-desi.jpg', alt: 'Cream jute bag with a small embroidered bunch of orange flowers, beside a white vase' },
+  { id: 'cushions', name: 'Cushions', price: null, img: 'assets/img/p-cushions.jpg', alt: 'Hand-embroidered cushions, a rust-orange silk one with a rabbit and teapot and a grey linen one with blossoms, on a sofa' }
 ];
 const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 /* ---- STORE: the hidden category pages (#store/<id>) ----
@@ -718,42 +719,42 @@ const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const PLACEHOLDERS = 4;
 const CATEGORIES = {
   'white-tote': { blurb: 'Every tote bag in one place: white, beige and black jute, stitched by hand with flower meadows, blossoms and garden scenes.', designs: [
-    { name: 'White Tote Bag', price: 5000, img: 'p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
-    { name: 'Beige Tote Bag', price: 5000, img: 'p-beige-tote.jpg', alt: 'Beige jute tote bag hand-embroidered with yellow and green flowers, bees and a dragonfly, beside a vase of flowers' },
-    { name: 'Black Tote Bag', price: 5000, img: 'p-black-tote.jpg', alt: 'Black jute tote bag embroidered with a pink blossoming tree over a white park bench' },
-    { name: 'Blossom Bench Tote, Natural Jute', price: 5000, img: 'p-white-tote-2.jpg', alt: 'Natural jute tote with tan handles, embroidered with pink blossoms hanging from a branch over a white outline bench and tulips' },
-    { name: 'Blossom Bench Tote, Black', price: 5000, img: 'p-white-tote-3.jpg', alt: 'Black jute tote embroidered with a blossoming tree, a white outline bench and a border of pink tulips' },
-    { name: 'Cottage Pond Tote, Cream Jute', price: 5000, img: 'p-white-tote-4.jpg', alt: 'Cream jute tote embroidered with pink blossom trees, a red cottage, a stone path, a blue pond and sheep' }
+    { name: 'White Tote Bag', price: 5000, img: 'assets/img/p-white-tote.jpg', alt: 'White jute tote bag hand-embroidered with a meadow of pink, yellow and white flowers, bees and ladybirds' },
+    { name: 'Beige Tote Bag', price: 5000, img: 'assets/img/p-beige-tote.jpg', alt: 'Beige jute tote bag hand-embroidered with yellow and green flowers, bees and a dragonfly, beside a vase of flowers' },
+    { name: 'Black Tote Bag', price: 5000, img: 'assets/img/p-black-tote.jpg', alt: 'Black jute tote bag embroidered with a pink blossoming tree over a white park bench' },
+    { name: 'Blossom Bench Tote, Natural Jute', price: 5000, img: 'assets/img/p-white-tote-2.jpg', alt: 'Natural jute tote with tan handles, embroidered with pink blossoms hanging from a branch over a white outline bench and tulips' },
+    { name: 'Blossom Bench Tote, Black', price: 5000, img: 'assets/img/p-white-tote-3.jpg', alt: 'Black jute tote embroidered with a blossoming tree, a white outline bench and a border of pink tulips' },
+    { name: 'Cottage Pond Tote, Cream Jute', price: 5000, img: 'assets/img/p-white-tote-4.jpg', alt: 'Cream jute tote embroidered with pink blossom trees, a red cottage, a stone path, a blue pond and sheep' }
   ] },
   'sling-bag': { blurb: 'Round jute sling bags with a gold chain, each hand-embroidered with a little girl and her garden.', designs: [
-    { name: 'Garden Helper Sling, Natural Jute', price: 2000, img: 'p-sling-1.jpg', alt: 'Round natural jute sling bag with a gold chain, embroidered with a girl in a yellow hat and dress watering potted flowers beside a white cat' },
-    { name: 'Bouquet Girl Sling, Tan Jute', price: 2000, img: 'p-sling-2.jpg', alt: 'Round tan jute sling bag with a yellow stitched ring, embroidered with a girl holding a pink and cream flower bouquet and a green bow' },
-    { name: 'Butterfly Meadow Sling, Cream Jute', price: 2000, img: 'p-sling-3.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a girl in a white lace dress with red butterfly wings, a red flower and a green grass ring' },
-    { name: 'Flower Gatherer Sling, Cream Jute', price: 2000, img: 'p-sling-4.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a blue-outlined girl in a long dress among pink and purple French knot flowers' },
-    { name: 'Two Friends Sling, Black Jute', price: 2000, img: 'p-sling-5.jpg', alt: 'Round black jute sling bag with a green lace border, embroidered with two girls seen from behind among yellow and pink tulips' },
-    { name: 'Polka Bonnet Sling, Cream Jute', price: 2000, img: 'p-sling-6.jpg', alt: 'Round cream jute sling bag with a green stitched ring, embroidered with a girl in a red polka-dot bonnet and a red bow beside three small flowers' }
+    { name: 'Garden Helper Sling, Natural Jute', price: 2000, img: 'assets/img/p-sling-1.jpg', alt: 'Round natural jute sling bag with a gold chain, embroidered with a girl in a yellow hat and dress watering potted flowers beside a white cat' },
+    { name: 'Bouquet Girl Sling, Tan Jute', price: 2000, img: 'assets/img/p-sling-2.jpg', alt: 'Round tan jute sling bag with a yellow stitched ring, embroidered with a girl holding a pink and cream flower bouquet and a green bow' },
+    { name: 'Butterfly Meadow Sling, Cream Jute', price: 2000, img: 'assets/img/p-sling-3.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a girl in a white lace dress with red butterfly wings, a red flower and a green grass ring' },
+    { name: 'Flower Gatherer Sling, Cream Jute', price: 2000, img: 'assets/img/p-sling-4.jpg', alt: 'Round cream jute sling bag with blue piping, embroidered with a blue-outlined girl in a long dress among pink and purple French knot flowers' },
+    { name: 'Two Friends Sling, Black Jute', price: 2000, img: 'assets/img/p-sling-5.jpg', alt: 'Round black jute sling bag with a green lace border, embroidered with two girls seen from behind among yellow and pink tulips' },
+    { name: 'Polka Bonnet Sling, Cream Jute', price: 2000, img: 'assets/img/p-sling-6.jpg', alt: 'Round cream jute sling bag with a green stitched ring, embroidered with a girl in a red polka-dot bonnet and a red bow beside three small flowers' }
   ] },
   'pouch': { blurb: 'Small zip pouches in coloured jute, each with its own little hand-embroidered character.', designs: [
-    { name: 'Umbrella Friend Pouch, Blue Jute', price: 600, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
-    { name: 'Rainy Day Friends Pouch, Blue Jute', price: 600, img: 'p-pouch-2.jpg', alt: 'Blue jute zip pouch embroidered with two grey forest creatures sharing a yellow umbrella and a few yellow flowers' },
-    { name: 'Balloon Bunny Pouch, Red Jute', price: 600, img: 'p-pouch-3.jpg', alt: 'Red jute zip pouch embroidered with a white bunny in a green jumper holding a yellow balloon' },
-    { name: 'Doghouse Dreamer Pouch, Yellow Jute', price: 600, img: 'p-pouch-4.jpg', alt: 'Yellow jute zip pouch embroidered with a white dog and a small yellow bird resting on a red doghouse roof' },
-    { name: 'Blossom Branch Pouch, Blue Jute', price: 600, img: 'p-pouch-5.jpg', alt: 'Blue jute zip pouch embroidered with a grey forest creature and a tiny black cat on a branch of pink French knot blossoms' },
-    { name: 'Garden Buddies Pouch, Red Jute', price: 600, img: 'p-pouch-6.jpg', alt: 'Red jute zip pouch embroidered with a white dog and a white bunny sitting side by side on a green lace border' }
+    { name: 'Umbrella Friend Pouch, Blue Jute', price: 600, img: 'assets/img/p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
+    { name: 'Rainy Day Friends Pouch, Blue Jute', price: 600, img: 'assets/img/p-pouch-2.jpg', alt: 'Blue jute zip pouch embroidered with two grey forest creatures sharing a yellow umbrella and a few yellow flowers' },
+    { name: 'Balloon Bunny Pouch, Red Jute', price: 600, img: 'assets/img/p-pouch-3.jpg', alt: 'Red jute zip pouch embroidered with a white bunny in a green jumper holding a yellow balloon' },
+    { name: 'Doghouse Dreamer Pouch, Yellow Jute', price: 600, img: 'assets/img/p-pouch-4.jpg', alt: 'Yellow jute zip pouch embroidered with a white dog and a small yellow bird resting on a red doghouse roof' },
+    { name: 'Blossom Branch Pouch, Blue Jute', price: 600, img: 'assets/img/p-pouch-5.jpg', alt: 'Blue jute zip pouch embroidered with a grey forest creature and a tiny black cat on a branch of pink French knot blossoms' },
+    { name: 'Garden Buddies Pouch, Red Jute', price: 600, img: 'assets/img/p-pouch-6.jpg', alt: 'Red jute zip pouch embroidered with a white dog and a white bunny sitting side by side on a green lace border' }
   ] },
   'desi': { blurb: 'Everyday jute bags with simple, graceful embroidered flowers.' },
   'cushions': { blurb: 'Embroidered cushion covers in silk and linen to brighten a sofa.', designs: [
-    { name: 'Blossom Sprig Cushion, Natural Linen', price: null, img: 'p-cushion-1.jpg', alt: 'Square natural linen cushion on a sofa, embroidered with sprigs of pink, lilac and white French knot blossoms and a yellow centre' },
-    { name: 'Bunny Teapot Cushion, Rust Silk', price: null, img: 'p-cushion-2.jpg', alt: 'Rust-orange silk cushion with piped edges, embroidered with a white bunny among small flowers beside a teapot overflowing with flowers, on lace trim' }
+    { name: 'Blossom Sprig Cushion, Natural Linen', price: null, img: 'assets/img/p-cushion-1.jpg', alt: 'Square natural linen cushion on a sofa, embroidered with sprigs of pink, lilac and white French knot blossoms and a yellow centre' },
+    { name: 'Bunny Teapot Cushion, Rust Silk', price: null, img: 'assets/img/p-cushion-2.jpg', alt: 'Rust-orange silk cushion with piped edges, embroidered with a white bunny among small flowers beside a teapot overflowing with flowers, on lace trim' }
   ] },
   'apparels': { blurb: 'Hand-embroidered tunics and kurtis, with rosebuds and tiny florals stitched along collars, plackets and cuffs.', designs: [
-    { name: 'Rosebud Placket Kurti, Peach', price: 2499, img: 'p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
+    { name: 'Rosebud Placket Kurti, Peach', price: 2499, img: 'assets/img/p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
     { name: 'Apparel, Design 2', price: 2499, img: null },
     { name: 'Apparel, Design 3', price: 2499, img: null },
     { name: 'Apparel, Design 4', price: 2499, img: null }
   ] },
   'potli': { blurb: 'Drawstring potli bags, hand-embroidered and made for festive days and gifting.', designs: [
-    { name: 'Festive Stockings Potli, Cream Jute', price: 400, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
+    { name: 'Festive Stockings Potli, Cream Jute', price: 400, img: 'assets/img/p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
     { name: 'Potli, Design 2', price: 300, img: null },
     { name: 'Potli, Design 3', price: 300, img: null },
     { name: 'Potli, Design 4', price: 300, img: null }
@@ -766,7 +767,7 @@ Object.entries(CATEGORIES).forEach(([cid, c]) => {
 });
 const PREVIEW = ['white-tote', 'sling-bag', 'desi', 'cushions'];
 /* ---- GALLERY (the thumbnails under the Gallery hero) ----
-   One entry per photo: file in , its real pixel size (w, h: the thumbnail keeps exactly this
+   One entry per photo: file in assets/img/gallery/, its real pixel size (w, h: the thumbnail keeps exactly this
    proportion, never cropped), and alt text. To swap or add a photo, change an entry here and replace the file. */
 const GALLERY = [
   ['01-meadow-picnic', 1504, 1004, 'Two embroidered jute tote bags and a woven basket on a floral picnic blanket beside red gerbera flowers'],
@@ -786,14 +787,14 @@ const GALLERY = [
   ['15-garden-girl-black-sling', 942, 1034, 'Round black jute sling bag with green lace edging, embroidered with a girl with a copper ponytail and a lace skirt among tulips'],
   ['16-blossom-bench-tote', 1504, 1226, 'Tan jute tote embroidered with pink roses hanging from a branch over a white outline bench and a grass border'],
   ['17-moonlit-tree-tote', 1504, 1145, 'Black jute tote embroidered with a pink blossom tree in front of a pale moon, a brown dog and two girls sitting among flowers']
-].map(([f, w, h, alt]) => ({ src: `${f}.jpg`, w, h, alt }));
-const QR_SRC = 'payment-qr.png'; // the shop's UPI payment QR (shown in the payment section of the Cart page)
+].map(([f, w, h, alt]) => ({ src: `assets/img/gallery/${f}.jpg`, w, h, alt }));
+const QR_SRC = 'assets/img/payment-qr.png'; // the shop's UPI payment QR (shown in the payment section of the Cart page)
 
 /* ---- FEATURED PIECE (the section right under the Home hero) ----
-   To change it, edit only this block: swap `image` for another file in  (any size; it is cropped to fit),
+   To change it, edit only this block: swap `image` for another file in assets/img/ (any size; it is cropped to fit),
    and change the words below. Set `cta` to {label:'Shop the Collection', href:'#store'} to add a button, or null for none. */
 const FEATURED = {
-  image: 'featured.jpg',
+  image: 'assets/img/featured.jpg',
   alt: 'A pink satin-stitch rose embroidered on linen in a wooden hoop',
   eyebrow: 'Featured Piece',
   title: 'The Rose Garden Embroidery Hoop',
@@ -1185,7 +1186,7 @@ function initHome() {
   paint(0);
   homeScroll = onScroll;
   { // hero video: always a real playing video (loop at the top, scroll-scrubbed once the page moves)
-    const files = (SMALL.matches || !FINE.matches) ? ['hero-sm.mp4', 'hero-lg.mp4'] : ['hero-lg.mp4', 'hero-sm.mp4'];
+    const files = (SMALL.matches || !FINE.matches) ? ['assets/video/hero-sm.mp4', 'assets/video/hero-lg.mp4'] : ['assets/video/hero-lg.mp4', 'assets/video/hero-sm.mp4'];
     let fi = 0, paused = false;
     const tryPlay = () => { if (st.dead || paused || st.mode !== 'play') return; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); };
     vid.addEventListener('playing', () => vid.classList.add('on'));
@@ -1346,7 +1347,7 @@ function initHeroLoop(vid, src) {
   vid.muted = true; vid.preload = 'auto'; vid.src = src; vid.load();
   return () => { dead = true; off(); document.removeEventListener('visibilitychange', onVis); vid.pause(); vid.removeAttribute('src'); vid.load(); vid.classList.remove('on'); };
 }
-const init = { home: initHome, store: () => { initStore(); teardown.store = initHeroLoop($('#store-video'), 'store-hero-v3.mp4'); }, gallery: () => { initGallery(); const g = teardown.gallery, h = initHeroLoop($('#gallery-video'), 'gallery-hero-v2.mp4'); teardown.gallery = () => { g && g(); h(); }; }, cart: () => renderCartPage(), payment: () => { renderCartPage(); requestAnimationFrame(() => { const p = $('#pay'); if (cart.length && p) p.scrollIntoView({ block: 'start' }); }); } };
+const init = { home: initHome, store: () => { initStore(); teardown.store = initHeroLoop($('#store-video'), 'assets/video/store-hero-v3.mp4'); }, gallery: () => { initGallery(); const g = teardown.gallery, h = initHeroLoop($('#gallery-video'), 'assets/video/gallery-hero-v2.mp4'); teardown.gallery = () => { g && g(); h(); }; }, cart: () => renderCartPage(), payment: () => { renderCartPage(); requestAnimationFrame(() => { const p = $('#pay'); if (cart.length && p) p.scrollIntoView({ block: 'start' }); }); } };
 function route() {
   let r = location.hash.slice(1), pg = r;
   const cm = /^store\/([\w-]+)$/.exec(r);
@@ -1406,3 +1407,5 @@ route();
 })();
 
 </script>
+
+</body></html>
