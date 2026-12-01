@@ -688,7 +688,7 @@ const FINE = matchMedia('(hover: hover) and (pointer: fine)');
 const SMALL = matchMedia('(max-width: 860px)');
 const BOOK_URL = 'https://form.jotform.com/261545563093056';
 const THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const inr = n => n ? '₹' + Number(n).toLocaleString('en-IN') : '';   // no price set yet -> blank
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -706,8 +706,8 @@ const PRODUCTS = [
   { id: 'apparels', name: 'Apparels', price: 2499, img: 'p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
   { id: 'pouch', name: 'Pouch', price: 600, img: 'p-pouch-v2.jpg', alt: 'Small blue jute zip pouch embroidered with a grey forest creature holding a blue umbrella' },
   { id: 'potli', name: 'Potli', price: 400, img: 'p-potli-v2.jpg', alt: 'Cream jute potli drawstring bag with a gold cord and green lace trim, embroidered with four hanging Christmas stockings on a leafy garland' },
-  { id: 'desi', name: 'Desi', price: 2299, img: 'p-desi.jpg', alt: 'Cream jute bag with a small embroidered bunch of orange flowers, beside a white vase' },
-  { id: 'cushions', name: 'Cushions', price: 1299, img: 'p-cushions.jpg', alt: 'Hand-embroidered cushions, a rust-orange silk one with a rabbit and teapot and a grey linen one with blossoms, on a sofa' }
+  { id: 'desi', name: 'Desi', price: null, img: 'p-desi.jpg', alt: 'Cream jute bag with a small embroidered bunch of orange flowers, beside a white vase' },
+  { id: 'cushions', name: 'Cushions', price: null, img: 'p-cushions.jpg', alt: 'Hand-embroidered cushions, a rust-orange silk one with a rabbit and teapot and a grey linen one with blossoms, on a sofa' }
 ];
 const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 /* ---- STORE: the hidden category pages (#store/<id>) ----
@@ -743,8 +743,8 @@ const CATEGORIES = {
   ] },
   'desi': { blurb: 'Everyday jute bags with simple, graceful embroidered flowers.' },
   'cushions': { blurb: 'Embroidered cushion covers in silk and linen to brighten a sofa.', designs: [
-    { name: 'Blossom Sprig Cushion, Natural Linen', price: 1299, img: 'p-cushion-1.jpg', alt: 'Square natural linen cushion on a sofa, embroidered with sprigs of pink, lilac and white French knot blossoms and a yellow centre' },
-    { name: 'Bunny Teapot Cushion, Rust Silk', price: 1299, img: 'p-cushion-2.jpg', alt: 'Rust-orange silk cushion with piped edges, embroidered with a white bunny among small flowers beside a teapot overflowing with flowers, on lace trim' }
+    { name: 'Blossom Sprig Cushion, Natural Linen', price: null, img: 'p-cushion-1.jpg', alt: 'Square natural linen cushion on a sofa, embroidered with sprigs of pink, lilac and white French knot blossoms and a yellow centre' },
+    { name: 'Bunny Teapot Cushion, Rust Silk', price: null, img: 'p-cushion-2.jpg', alt: 'Rust-orange silk cushion with piped edges, embroidered with a white bunny among small flowers beside a teapot overflowing with flowers, on lace trim' }
   ] },
   'apparels': { blurb: 'Hand-embroidered tunics and kurtis, with rosebuds and tiny florals stitched along collars, plackets and cuffs.', designs: [
     { name: 'Rosebud Placket Kurti, Peach', price: 2499, img: 'p-apparel.jpg', alt: 'Peach tunic with a stand collar, laid flat, with tiny pink and cream rosebuds embroidered along the collar, button placket and sleeve cuff' },
@@ -807,7 +807,7 @@ let cart = store.get('tora.cart', []).filter(l => byId[l.id] && l.qty > 0);
 let current = null;
 const teardown = {};
 const cartCount = () => cart.reduce((a, l) => a + l.qty, 0);
-const cartTotal = () => cart.reduce((a, l) => a + byId[l.id].price * l.qty, 0);
+const cartTotal = () => cart.reduce((a, l) => a + (byId[l.id].price || 0) * l.qty, 0);
 
 /* ---------- toast ---------- */
 let toastT = 0;
@@ -987,7 +987,7 @@ function renderPay() {
   host.innerHTML = `<span class="eyebrow">Payment</span><h2 class="h2" style="margin-top:14px">Pay for your order</h2>
     <div class="pay__sum"><div class="pay__tot"><span>Amount to pay</span><span>${inr(cartTotal())}</span></div></div>
     <figure class="qr"><img src="${QR_SRC}" alt="UPI payment QR code. Scan it with any UPI app to pay" width="876" height="978"><figcaption>Scan with any UPI app: Google Pay, PhonePe, Paytm, BHIM and more</figcaption></figure>
-    <ol class="steps3"><li>Scan the QR code and pay <b>${inr(cartTotal())}</b></li><li>Tap &ldquo;I Have Completed Payment&rdquo; below</li><li>Share your payment screenshot with us so we can start stitching</li></ol>
+    <ol class="steps3"><li>Scan the QR code and pay ${cartTotal() ? `<b>${inr(cartTotal())}</b>` : 'the amount we confirm with you'}</li><li>Tap &ldquo;I Have Completed Payment&rdquo; below</li><li>Share your payment screenshot with us so we can start stitching</li></ol>
     <p class="pay__tip">Shopping on your phone? Save this QR code to your gallery and use &ldquo;Scan from gallery&rdquo; in your UPI app, or open this page on a laptop to scan from your phone.</p>
     <button class="btn btn--brown" id="paid" type="button">I Have Completed Payment</button>`;
 }
