@@ -1,0 +1,10 @@
+{
+  "name": "ADHD Screening Test",
+  "description": "A clinical screening system pairing an empathetic voice companion with a deterministic, rule-based scoring engine.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
