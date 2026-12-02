@@ -332,11 +332,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 @media (max-width:780px){.qv__panel{grid-template-columns:1fr;grid-template-rows:minmax(0,46svh) auto;overflow:auto}.qv__stage{min-height:0}}
 
 
-/* ===== review button (stacked above the booking button, home only) ===== */
-.book.rate{bottom:calc(18px + 72px + 16px + env(safe-area-inset-bottom,0px))}
+/* ===== review button (mirrors the booking button on the left, home only) ===== */
+.book.rate{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
+.book.rate .book__tip{right:auto;left:calc(100% + 16px);transform:translate(-10px,-50%)}
 .book.rate .ic{opacity:1;transform:none}
 .book.rate .ic path:first-child{fill:rgba(212,175,55,.22);stroke:var(--gold)}
-@media (max-width:620px){.book.rate{bottom:calc(18px + 64px + 12px + env(safe-area-inset-bottom,0px))}}
 
 /* ===== reviews page ===== */
 .revpage{padding-top:calc(var(--hdr-total) + 36px);padding-bottom:90px}
