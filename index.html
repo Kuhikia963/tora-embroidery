@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Tora Embroidery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,6 +331,32 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .qv__x svg{width:20px;height:20px;stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round}
 @media (max-width:780px){.qv__panel{grid-template-columns:1fr;grid-template-rows:minmax(0,46svh) auto;overflow:auto}.qv__stage{min-height:0}}
 
+
+/* ===== review button (stacked above the booking button, home only) ===== */
+.book.rate{bottom:calc(18px + 72px + 16px + env(safe-area-inset-bottom,0px))}
+.book.rate .ic{opacity:1;transform:none}
+.book.rate .ic path:first-child{fill:rgba(212,175,55,.22);stroke:var(--gold)}
+@media (max-width:620px){.book.rate{bottom:calc(18px + 64px + 12px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== reviews page ===== */
+.revpage{padding-top:calc(var(--hdr-total) + 36px);padding-bottom:90px}
+.revpage__lead{max-width:44em;margin:16px 0 0;color:var(--ink-soft,#6b5750);font-size:17px;line-height:1.65}
+.revpage__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
+.revpage__note{font-size:14px;color:var(--ink-soft,#6b5750)}
+.revgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:40px}
+.rvc{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;padding:18px;background:#fff;border:1px solid rgba(58,46,42,.12);border-radius:14px}
+.rvc__img{width:96px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#efe6dc}
+.rvc h3{margin:2px 0 0;font:500 20px/1.2 var(--f-head,inherit)}
+.rvc__stars{display:flex;align-items:center;gap:3px;margin-top:10px}
+.rvc__stars svg{width:18px;height:18px;fill:none;stroke:var(--gold,#C9A24B);stroke-width:1.6;stroke-linejoin:round}
+.rvc__stars svg.on{fill:var(--gold,#C9A24B)}
+.rvc__sum{margin:8px 0 0;font-size:14px;color:var(--ink-soft,#6b5750)}
+.rvc__btn{display:inline-block;margin-top:12px;padding:9px 0;font:600 13px/1 var(--f-body);letter-spacing:.06em;color:var(--brown,#6D4C41);text-decoration:underline;text-underline-offset:4px}
+.rvc__list{grid-column:1/-1;margin:6px 0 0;padding:14px 0 0;border-top:1px solid rgba(58,46,42,.1);list-style:none;display:grid;gap:14px}
+.rvc__list q{display:block;font-size:15px;line-height:1.55;quotes:none}
+.rvc__list small{display:block;margin-top:4px;color:var(--ink-soft,#6b5750)}
+@media (max-width:420px){.rvc{grid-template-columns:76px 1fr}.rvc__img{width:76px}}
+
 /* ===== floating booking button ===== */
 .book{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:65;display:block;width:72px;height:72px;border-radius:50%;text-decoration:none;opacity:0;visibility:hidden;transition:opacity 320ms ease,visibility 0s 320ms}
 .book.show{opacity:1;visibility:visible;transition:opacity 320ms ease}
@@ -577,6 +602,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
   <div class="gal" id="gal"><div class="wrap"><div class="gal__world" id="gal-world"></div></div></div>
 </section>
 
+<!-- ================= REVIEWS ================= -->
+<section class="page" data-page="reviews" hidden>
+  <div class="wrap revpage">
+    <span class="eyebrow">Product reviews</span>
+    <h2 class="h2" style="margin-top:14px">What Our Customers Say</h2>
+    <p class="revpage__lead">Every review here is written by someone who has bought and used a Tora piece. Tell us how yours turned out, and we will add it beside the product.</p>
+    <div class="revpage__cta"><a class="btn btn--brown" id="rev-main" href="#reviews" rel="noopener">Write a review</a><span class="revpage__note" id="rev-note" hidden>The review form opens here soon.</span></div>
+    <div class="revgrid" id="rev-grid"></div>
+  </div>
+</section>
+
 <!-- ================= WHY US ================= -->
 <section class="page" data-page="why-us" hidden>
   <div class="pagehero pagehero--split">
@@ -642,7 +678,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <div class="foot__top">
       <a href="#home" aria-label="Tora Embroidery, home"><img src="assets/img/logo.png" alt="Tora Embroidery" width="1100" height="685" loading="lazy"></a>
       <nav aria-label="Footer">
-        <a href="#home">Home</a><a href="#store">Store</a><a href="#gallery">Gallery</a><a href="#why-us">Why Us</a><a href="#cart">Cart</a>
+        <a href="#home">Home</a><a href="#store">Store</a><a href="#gallery">Gallery</a><a href="#why-us">Why Us</a><a href="#reviews">Reviews</a><a href="#cart">Cart</a>
         <a href="https://form.jotform.com/261545563093056" target="_blank" rel="noopener">Book a consultation</a>
       </nav>
     </div>
@@ -678,6 +714,20 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
         <svg class="ic ic1" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="12" width="22" height="19" rx="3"/><path d="M9 18h22M15 9v6M25 9v6"/><circle class="g" cx="16" cy="24" r="1.2"/><circle class="g" cx="21" cy="24" r="1.2"/><circle class="g" cx="26" cy="24" r="1.2"/></svg>
         <svg class="ic ic2" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 13h24v18H8z" stroke-dasharray="2.4 2.8"/><path d="M8 19h24M14 10v5M26 10v5" stroke-dasharray="2.4 2.8"/><path class="g" d="M30 6 18 20"/><path class="g" d="M18 20c-4 4-9 1-6 8"/><circle class="g" cx="31" cy="5" r="1.2"/></svg>
         <svg class="ic ic3" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12.5"/><path class="g" d="m13.5 20.5 4.5 4.5 8.5-9.5"/><path d="M20 4v4"/></svg>
+      </span>
+      <span class="book__shine"></span>
+    </span>
+  </span>
+</a>
+
+<a class="book rate" id="rate" href="#reviews" aria-label="Share Your Review">
+  <span class="book__tip" role="presentation">Share Your Review</span>
+  <span class="book__bob">
+    <span class="book__glow"></span>
+    <span class="book__disc">
+      <svg class="book__ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/></svg>
+      <span class="book__icons">
+        <svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="m20 7 3.9 8.1 8.9 1.2-6.5 6.2 1.6 8.8L20 27l-7.9 4.3 1.6-8.8-6.5-6.2 8.9-1.2L20 7Z"/><path class="g" d="M20 14.5v8M16 18.5h8" stroke-dasharray="2 2.4"/></svg>
       </span>
       <span class="book__shine"></span>
     </span>
@@ -1148,13 +1198,16 @@ function reveal() {
 }
 
 /* ---------- floating booking button ---------- */
-const book = $('#book'); let bookShown = false, bookI = 0, bookTimer = 0;
+const book = $('#book'), rate = $('#rate'); let bookShown = false, bookI = 0, bookTimer = 0;
 function updateBook() {
   const show = current === 'home' ? scrollY > innerHeight * .55 : true;
   if (show && !bookShown) {
     bookShown = true; book.classList.add('show');
     if (!RM.matches && !book.dataset.popped) { book.dataset.popped = '1'; book.classList.add('pop'); book.addEventListener('animationend', e => { if (e.target === book) book.classList.remove('pop'); }, { once: true }); }
   } else if (!show && bookShown) { bookShown = false; book.classList.remove('show'); }
+  const rs = show && current === 'home';
+  if (rs && !rate.classList.contains('show')) { rate.classList.add('show'); if (!RM.matches && !rate.dataset.popped) { rate.dataset.popped = '1'; rate.style.animationDelay = '260ms'; rate.classList.add('pop'); rate.addEventListener('animationend', e => { if (e.target === rate) rate.classList.remove('pop'); }, { once: true }); } }
+  else if (!rs && rate.classList.contains('show')) rate.classList.remove('show');
 }
 function startBookCycle() { if (RM.matches) return; bookTimer = setInterval(() => { bookI = (bookI + 1) % 3; book.dataset.i = bookI; }, 5000); }
 
@@ -1342,8 +1395,42 @@ function initGallery() {
   teardown.gallery = () => { gio && gio.disconnect(); gal.removeEventListener('pointermove', mv); gal.removeEventListener('pointerleave', lv); cancelAnimationFrame(G.raf); G.raf = 0; G.tmx = G.tmy = G.mx = G.my = 0; };
 }
 
+/* ---------- product reviews ---------- */
+/* The form that collects reviews. Paste its link here once it exists; until then the buttons say it is coming soon. */
+const REVIEW_FORM_URL = '';
+const REVIEW_PRODUCT_PARAM = 'product';   // query key sent with the product name, in case the form can pre-fill it
+/* Real customer reviews only, one list per product id, e.g. REVIEWS['sling-bag'] = [{ name:'Name, City', stars:5, text:'...' }] */
+const REVIEWS = {};
+const reviewHref = p => {
+  if (!REVIEW_FORM_URL) return '#reviews';
+  return REVIEW_FORM_URL + (REVIEW_FORM_URL.includes('?') ? '&' : '?') + REVIEW_PRODUCT_PARAM + '=' + encodeURIComponent(p ? p.name : '');
+};
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8L12 3Z"/></svg>';
+function starRow(n) { return Array.from({ length: 5 }, (_, i) => STAR.replace('<svg ', i < Math.round(n) ? '<svg class="on" ' : '<svg ')).join(''); }
+function wireReviewLink(a, p, onPage = true) {
+  a.href = reviewHref(p);
+  if (REVIEW_FORM_URL) { a.target = '_blank'; a.rel = 'noopener'; a.onclick = null; }
+  else { a.removeAttribute('target'); a.onclick = onPage ? e => { e.preventDefault(); toast('The review form link is coming soon.'); } : null; }
+}
+function renderReviews() {
+  const grid = $('#rev-grid');
+  grid.innerHTML = PRODUCTS.map(p => {
+    const list = REVIEWS[p.id] || [], n = list.length, avg = n ? list.reduce((a, r) => a + r.stars, 0) / n : 0;
+    return `<article class="rvc"><img class="rvc__img" src="${esc(p.img)}" alt="${esc(p.alt || p.name)}" width="96" height="128" loading="lazy">
+      <div><h3>${esc(p.name)}</h3>
+        <div class="rvc__stars" role="img" aria-label="${n ? avg.toFixed(1) + ' out of 5' : 'No ratings yet'}">${starRow(avg)}</div>
+        <p class="rvc__sum">${n ? `${avg.toFixed(1)} from ${n} review${n > 1 ? 's' : ''}` : 'No reviews yet'}</p>
+        <a class="rvc__btn" data-rev="${esc(p.id)}" href="#reviews">${n ? 'Add your review' : 'Be the first to review'}</a></div>
+      ${n ? `<ul class="rvc__list">${list.map(r => `<li><q>${esc(r.text)}</q><small>${esc(r.name)}</small></li>`).join('')}</ul>` : ''}</article>`;
+  }).join('');
+  $$('#rev-grid [data-rev]').forEach(a => wireReviewLink(a, byId[a.dataset.rev]));
+  wireReviewLink($('#rev-main'), null);
+  $('#rev-note').hidden = !!REVIEW_FORM_URL;
+}
+wireReviewLink($('#rate'), null, false);   // the floating button on the home page
+
 /* ---------- router ---------- */
-const ROUTES = ['home', 'store', 'gallery', 'why-us', 'cart', 'payment', 'cart/recent'];
+const ROUTES = ['home', 'store', 'gallery', 'why-us', 'reviews', 'cart', 'payment', 'cart/recent'];
 /* looping hero video for inner pages (plays while the page is open, pauses when you leave or hide the tab) */
 function initHeroLoop(vid, src) {
   let paused = false, dead = false;
@@ -1359,7 +1446,7 @@ function initHeroLoop(vid, src) {
   vid.muted = true; vid.preload = 'auto'; vid.src = src; vid.load();
   return () => { dead = true; off(); document.removeEventListener('visibilitychange', onVis); vid.pause(); vid.removeAttribute('src'); vid.load(); vid.classList.remove('on'); };
 }
-const init = { home: initHome, store: () => { initStore(); teardown.store = initHeroLoop($('#store-video'), 'assets/video/store-hero-v3.mp4'); }, gallery: () => { initGallery(); const g = teardown.gallery, h = initHeroLoop($('#gallery-video'), 'assets/video/gallery-hero-v2.mp4'); teardown.gallery = () => { g && g(); h(); }; }, cart: () => renderCartPage(), payment: () => { renderCartPage(); requestAnimationFrame(() => { const p = $('#pay'); if (cart.length && p) p.scrollIntoView({ block: 'start' }); }); } };
+const init = { reviews: renderReviews, home: initHome, store: () => { initStore(); teardown.store = initHeroLoop($('#store-video'), 'assets/video/store-hero-v3.mp4'); }, gallery: () => { initGallery(); const g = teardown.gallery, h = initHeroLoop($('#gallery-video'), 'assets/video/gallery-hero-v2.mp4'); teardown.gallery = () => { g && g(); h(); }; }, cart: () => renderCartPage(), payment: () => { renderCartPage(); requestAnimationFrame(() => { const p = $('#pay'); if (cart.length && p) p.scrollIntoView({ block: 'start' }); }); } };
 function route() {
   let r = location.hash.slice(1), pg = r;
   const cm = /^store\/([\w-]+)$/.exec(r);
@@ -1419,5 +1506,3 @@ route();
 })();
 
 </script>
-
-</body></html>
