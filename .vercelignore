@@ -1,0 +1,14 @@
+# Tora is a plain static site; keep the unrelated app (and its data) out of the deployment
+src/
+public/
+data/
+server.ts
+vite.config.ts
+tsconfig.json
+package.json
+bun.lock
+firebase-applet-config.json
+firebase-blueprint.json
+firestore.rules
+metadata.json
+README.md
