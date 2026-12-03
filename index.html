@@ -1205,7 +1205,7 @@ function updateBook() {
     bookShown = true; book.classList.add('show');
     if (!RM.matches && !book.dataset.popped) { book.dataset.popped = '1'; book.classList.add('pop'); book.addEventListener('animationend', e => { if (e.target === book) book.classList.remove('pop'); }, { once: true }); }
   } else if (!show && bookShown) { bookShown = false; book.classList.remove('show'); }
-  const rs = show && current === 'home';
+  const rs = show;                                   // the review button follows the booking button on every page
   if (rs && !rate.classList.contains('show')) { rate.classList.add('show'); if (!RM.matches && !rate.dataset.popped) { rate.dataset.popped = '1'; rate.style.animationDelay = '260ms'; rate.classList.add('pop'); rate.addEventListener('animationend', e => { if (e.target === rate) rate.classList.remove('pop'); }, { once: true }); } }
   else if (!rs && rate.classList.contains('show')) rate.classList.remove('show');
 }
@@ -1410,7 +1410,7 @@ function starRow(n) { return Array.from({ length: 5 }, (_, i) => STAR.replace('<
 function wireReviewLink(a, p, onPage = true) {
   a.href = reviewHref(p);
   if (REVIEW_FORM_URL) { a.target = '_blank'; a.rel = 'noopener'; a.onclick = null; }
-  else { a.removeAttribute('target'); a.onclick = onPage ? e => { e.preventDefault(); toast('The review form link is coming soon.'); } : null; }
+  else { a.removeAttribute('target'); a.onclick = e => { if (onPage || current === 'reviews') { e.preventDefault(); toast('The review form link is coming soon.'); } }; }
 }
 function renderReviews() {
   const grid = $('#rev-grid');
