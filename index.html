@@ -1397,12 +1397,13 @@ function initGallery() {
 
 /* ---------- product reviews ---------- */
 /* The form that collects reviews. Paste its link here once it exists; until then the buttons say it is coming soon. */
-const REVIEW_FORM_URL = '';
-const REVIEW_PRODUCT_PARAM = 'product';   // query key sent with the product name, in case the form can pre-fill it
+const REVIEW_FORM_URL = 'https://form.jotform.com/263361904837059';
+const REVIEW_PRODUCT_PARAM = '';   // set to the form's field key to pre-fill the product name (the form's product list cannot be pre-filled by a plain link)
 /* Real customer reviews only, one list per product id, e.g. REVIEWS['sling-bag'] = [{ name:'Name, City', stars:5, text:'...' }] */
 const REVIEWS = {};
 const reviewHref = p => {
   if (!REVIEW_FORM_URL) return '#reviews';
+  if (!REVIEW_PRODUCT_PARAM) return REVIEW_FORM_URL;
   return REVIEW_FORM_URL + (REVIEW_FORM_URL.includes('?') ? '&' : '?') + REVIEW_PRODUCT_PARAM + '=' + encodeURIComponent(p ? p.name : '');
 };
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8L12 3Z"/></svg>';
