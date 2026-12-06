@@ -1430,7 +1430,8 @@ function renderReviews() {
   wireReviewLink($('#rev-main'), null);
   $('#rev-note').hidden = !!REVIEW_FORM_URL;
 }
-wireReviewLink($('#rate'), null, false);   // the floating button on the home page
+// The round star button always opens the on-site Reviews page (which holds the red Write a review button -> form)
+$('#rate').href = '#reviews';   // the floating button on the home page
 
 /* ---------- router ---------- */
 const ROUTES = ['home', 'store', 'gallery', 'why-us', 'reviews', 'cart', 'payment', 'cart/recent'];
